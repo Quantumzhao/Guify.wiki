@@ -20,7 +20,7 @@ The default value of this component. Note not to be confused with the default va
 
   Note if there is no custom default value and the user doesn’t supply any value, the field will be skipped upon unparsing (in order to use the underlying command’s default value)
 
-- Boolean
+- Type: `bool`
 
 ### isFlag
 

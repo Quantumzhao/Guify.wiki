@@ -10,7 +10,7 @@ A brief description of the flags/values that this component represents. It can b
 
 ### longName
 
-The long name of the flag that this component represents. It should usually be in the form of `--<something>`.
+The long name of the flag that this component represents. It should usually be in the form of `--[something]`.
 
 > Of course if you are on Windows, the syntax would be like `/<something>`. 
 >
@@ -21,6 +21,8 @@ The long name of the flag that this component represents. It should usually be i
 ### shortName
 
 Same as long name. Just because *nix (and also Windows) has this shorthand. 
+
+> Note: if both `shortName` and `longName` are left empty , then the compiled string will be like `... [value]`
 
 ### required
 
