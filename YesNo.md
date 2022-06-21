@@ -2,7 +2,7 @@
 
 This component is an abstraction of flags/Boolean values. 
 
-*Inherits: [`ComponentBase`](./ComponentBase.md)*
+*Inherits: [`ComponentBase`](ComponentBase.md)*
 
 ### group
 
