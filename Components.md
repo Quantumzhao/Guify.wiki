@@ -27,7 +27,7 @@ Most components are binded to a value which can be viewed as a field for some co
 - `infix`: not visible because it is for automation and joining different commands in a single execution
 - `separator`: not part of the command line, but it is purely for visual so that it is easier to group components of similar functions
 
-## Common Attributes
+### Common Attributes
 
 #### `description`
 
@@ -57,6 +57,36 @@ Indicates if a component is required to complete the command.
 
 - Optional. Leave it empty for *“Not Required”*
 - Boolean. 
+
+---
+
+## Infix
+
+This is a special component for automation. Because components will be compiled to a single command and then executed, so it is possible to utilize this feature by joining fields with special strings. 
+
+For example, 
+
+```shell
+ls [arg1] | grep [arg2]
+```
+
+can be described as 
+
+```xml
+<root command="ls">
+	<selectFolder description="..." />
+	<infix code="| grep" />
+	<string description="..." />
+</root>
+```
+
+### Attributes
+
+#### `code`
+
+The command segment for automation
+
+- Required
 
 ---
 
@@ -96,6 +126,8 @@ The minimum value
 
 This is the component for popping up a open file dialog. It allows multiple files to be selected at once. 
 
+### Attributes
+
 #### `customDefaultFolder`
 
 The usual `customDefault` value is split into two fields here. 
@@ -106,7 +138,47 @@ The usual `customDefault` value is split into two fields here.
 
 `customDefaultFileName` is the default value for the file name. 
 
-### multiple
+#### `multiple`
 
 - Optional. By default this component only allows for selecting one file at a time
 - Type: `boolean`
+
+### Inner Nodes
+
+#### `extension`
+
+The [`extensions`](Extension.md) that it supports. Each set of extensions is uniquely determined by its `displayName`
+
+---
+
+## pickValue
+
+This is basically a dropbox that supports a collection of distinct values. 
+
+It is best suited for enum-like arguments, for example `–-mode 0`
+
+### Attributes
+
+#### `customDefault`
+
+The default value of this component. Note not to be confused with the default value of the underlying command. **This is supposed to be a custom value set by the user** to automatically fill in values. 
+
+- Optional. Leave it empty if there is no need to specify any custom value. When the GUI is auto-generated, *Guify* will use this value to fill in the blanks. Users can always reset the modified values back to this custom default value. 
+
+  Note if there is no custom default value and the user doesn’t supply any value, the field will be skipped upon unparsing (in order to use the underlying command’s default value), and the corresponding `ListBox` control will not have anything preselected. 
+
+  If it is set to anything that is not listed in candidates (except for empty string), it will throw an error. 
+
+- Type: `string`
+
+### Inner Nodes
+
+The inner nodes can only be type of `candidate` which is just a valid value that users can choose. It can have these attributes: 
+
+- `value`: the value of this candidate
+  - Required
+- `description`: the tooltip when mouse is hovering
+  - Optional. The tooltip will not be generated if this attribute is empty or not specified at all
+
+---
+
