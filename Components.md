@@ -62,6 +62,8 @@ Indicates if a component is required to complete the command.
 
 ## Infix
 
+> **Note:** This is a special component that does not have the common attributes.
+
 This is a special component for automation. Because components will be compiled to a single command and then executed, so it is possible to utilize this feature by joining fields with special strings. 
 
 For example, 
@@ -92,7 +94,7 @@ The command segment for automation
 
 ## number
 
-This is the component for entering a number, whether it to be an integer or a float number. 
+This is the component for entering a number, whether it to be a decimal or an integer. 
 
 ### Attributes
 
@@ -143,12 +145,6 @@ The usual `customDefault` value is split into two fields here.
 - Optional. By default this component only allows for selecting one file at a time
 - Type: `boolean`
 
-### Inner Nodes
-
-#### `extension`
-
-The [`extensions`](Extension.md) that it supports. Each set of extensions is uniquely determined by its `displayName`
-
 ---
 
 ## pickValue
@@ -184,7 +180,33 @@ The inner nodes can only be type of `candidate` which is just a valid value that
 
 ## saveFile
 
-It is pretty much the same as [`openFile`](#openFile), 
+It is pretty much the same as [`openFile`](#openFile). 
+
+### Attributes
+
+#### `customDefaultFolder`
+
+The usual `customDefault` value is split into two fields here. 
+
+`customDefaultFolder` is the default value for folder. 
+
+#### `customDefaultFileName`
+
+`customDefaultFileName` is the default value for the file name. 
+
+---
+
+## selectFolder
+
+### Attributes
+
+#### `customDefault`
+
+The default path. Note not to be confused with the default value of the underlying command. **This is supposed to be a custom value set by the user** to automatically fill in values. 
+
+- Optional. Leave it empty if there is no need to specify any custom value. When the GUI is auto-generated, *Guify* will use this value to fill in the blanks. Users can always reset the modified values back to this custom default value. 
+
+  Note if there is no custom default value and the user doesn’t supply any value, the field will be skipped upon unparsing (in order to use the underlying command’s default value)
 
 ---
 
@@ -196,13 +218,29 @@ Although it can also be inputs of other types such as booleans, integers and flo
 
 ### Attributes
 
-#### customDefault
+#### `customDefault`
 
 The default value of this component. Note not to be confused with the default value of the underlying command. **This is supposed to be a custom value set by the user** to automatically fill in values. 
 
 - Optional. Leave it empty if there is no need to specify any custom value. When the GUI is auto-generated, *Guify* will use this value to fill in the blanks. Users can always reset the modified values back to this custom default value. 
 
   Note if there is no custom default value and the user doesn’t supply any value, the field will be skipped upon unparsing (in order to use the underlying command’s default value)
+
+---
+
+## Separator
+
+> **Note:** This is a special component that does not have the common attributes
+
+This is a visual separator between groups of controls. Use a separator if it makes more sense to put some controls/components together. 
+
+### Attributes
+
+#### `label`
+
+You can choose to have a label for the following group of controls
+
+- optional. Default to empty. 
 
 ---
 
