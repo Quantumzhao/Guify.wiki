@@ -8,14 +8,16 @@ It will be rendered as a `TabItem`.
 
 It can have any number of components in any order. They will be rendered in the same order as in the file. 
 
-### name
+### Attributes
+
+#### `name`
 
 The name of this verb. This name will also appear on the header of this tab page, but in lower case. 
 
 - Required
 
-### description
+#### `description`
 
 The description of this verb. It will be displayed above any components. 
 
-- Requ
+- Required
