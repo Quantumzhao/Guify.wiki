@@ -6,11 +6,11 @@ This is the root node that all components including `verb` reside in.
 
 There are 2 modes: 
 
-1. Containing only [`verb`](Verb.md)
+1. Containing only [`verb`](Verb)
 
    In this mode, relevant verbs will be organized in a tab view, with their components located within respective tab pages. 
 
-2. Containing only [`Component`](Components.md)
+2. Containing only [`Component`](Components)
 
    In this mode, there are no verbs and all components are directly within the window itself. Great for simple tools that don’t have verbs or complex hierarchy. 
 
