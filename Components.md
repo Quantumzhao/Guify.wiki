@@ -56,7 +56,16 @@ Same as long name. Just because *nix (and also Windows) has this shorthand.
 Indicates if a component is required to complete the command. 
 
 - Optional. Leave it empty for *“Not Required”*
-- Boolean. 
+- Type: `boolean`
+
+#### `useEqualConnector`
+
+Indicates if use the equal sign `=` to connect argument names and values. 
+
+For example, `--verbose=true` vs. `--verbose true`
+
+- Optional. The default is whitespace 
+- Type: `boolean` 
 
 ---
 
@@ -272,7 +281,7 @@ The default value of this component. Note not to be confused with the default va
 
 Indicates whether this component should be interpreted as a flag, 
 
-> - If set to `true`, then it is a flag and will be unparsed as `... --<flag>`
-> - If `false`, then it is `... –-<flag> [true|false]`
+> - If set to `true`, then it is a flag and will be compiled as `... --flag`
+> - If `false`, then it is `... –-flag [true|false]`
 
 - Optional. Leave it empty for `true`
